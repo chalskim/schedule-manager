@@ -5,6 +5,7 @@ import { dbService } from '../utils/database';
 
 interface AppContextType extends AppState {
   login: (email: string, password: string) => Promise<boolean>;
+  register: (name: string, email: string, password: string, position?: string) => Promise<boolean>;
   logout: () => void;
   setCurrentDate: (date: Date) => void;
   navigateMonth: (direction: number) => void;
@@ -110,6 +111,15 @@ export const AppProvider: React.FC<AppProviderProps> = ({ children }) => {
   const login = useCallback(async (email: string, password: string): Promise<boolean> => {
     await dbService.init();
     const user = dbService.login(email, password);
+    if (user) {
+      setCurrentUser(user);
+      return true;
+    }
+    return false;
+  }, []);
+  const register = useCallback(async (name: string, email: string, password: string, position?: string): Promise<boolean> => {
+    await dbService.init();
+    const user = dbService.register(name, email, password, position);
     if (user) {
       setCurrentUser(user);
       return true;
@@ -298,6 +308,7 @@ export const AppProvider: React.FC<AppProviderProps> = ({ children }) => {
     rightPanelOpen,
     activeModal,
     login,
+    register,
     logout,
     setCurrentDate,
     navigateMonth,

@@ -396,6 +396,55 @@ class DatabaseService {
       return null;
     }
   }
+  register(name: string, email: string, password: string, position?: string): any | null {
+    if (!this.db) return null;
+    try {
+      const checkStmt = this.db.prepare('SELECT 1 FROM users WHERE email = :email');
+      checkStmt.bind({ ':email': email });
+      if (checkStmt.step()) {
+        checkStmt.free();
+        return null;
+      }
+      checkStmt.free();
+      const id = `user-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
+      this.db.run(
+        `
+        INSERT INTO users (id, name, email, password, position)
+        VALUES (:id, :name, :email, :password, :position)
+      `,
+        {
+          ':id': id,
+          ':name': name,
+          ':email': email,
+          ':password': password,
+          ':position': position || null,
+        }
+      );
+      const cal1 = `cal-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`;
+      const cal2 = `cal-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`;
+      this.db.run(
+        `
+        INSERT INTO calendars (id, user_id, name, color, visible) VALUES
+        (:c1, :userId, :n1, :col1, 1),
+        (:c2, :userId, :n2, :col2, 1)
+      `,
+        {
+          ':c1': cal1,
+          ':c2': cal2,
+          ':userId': id,
+          ':n1': '업무',
+          ':n2': '개인',
+          ':col1': '#2563eb',
+          ':col2': '#10b981',
+        }
+      );
+      this.saveToStorage();
+      return { id, name, email, position: position || undefined };
+    } catch (error) {
+      console.error('Register error:', error);
+      return null;
+    }
+  }
 
   // Calendars
   getCalendars(userId: string): any[] {
