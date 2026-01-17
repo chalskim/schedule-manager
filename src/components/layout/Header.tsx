@@ -31,6 +31,7 @@ export const Header: React.FC = () => {
   return (
     <header className="px-8 py-5 bg-slate-800 border-b border-slate-700 flex items-center justify-between sticky top-0 z-10">
       <div className="flex items-center gap-6">
+        <h1 className="text-xl font-bold">스케줄 매니저 Pro v4</h1>
         <div>
           <h2 className="text-2xl font-bold">{formatMonthYear(currentDate)}</h2>
           <p className="text-sm text-slate-400">{formatDisplayDate(currentDate)}</p>
