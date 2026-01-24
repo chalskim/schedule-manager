@@ -48,7 +48,14 @@ interface AppProviderProps {
 }
 
 export const AppProvider: React.FC<AppProviderProps> = ({ children }) => {
-  const [currentUser, setCurrentUser] = useState<User | null>(null);
+  const [currentUser, setCurrentUser] = useState<User | null>(() => {
+    try {
+      const savedUser = localStorage.getItem('schedule-manager-user');
+      return savedUser ? JSON.parse(savedUser) : null;
+    } catch {
+      return null;
+    }
+  });
   const [currentDate, setCurrentDate] = useState<Date>(new Date());
   const [selectedView, setSelectedView] = useState<CalendarView>('month');
   const [calendars, setCalendars] = useState<Calendar[]>([]);
@@ -67,6 +74,9 @@ export const AppProvider: React.FC<AppProviderProps> = ({ children }) => {
   // Load user data when user logs in
   const refreshData = useCallback(async () => {
     console.log('refreshData called, currentUser:', currentUser?.id);
+
+    // Initialize DB if not already initialized (crucial for page reload)
+    await dbService.init();
 
     if (!currentUser) {
       console.log('No current user, clearing all data');
@@ -113,6 +123,7 @@ export const AppProvider: React.FC<AppProviderProps> = ({ children }) => {
     const user = dbService.login(email, password);
     if (user) {
       setCurrentUser(user);
+      localStorage.setItem('schedule-manager-user', JSON.stringify(user));
       return true;
     }
     return false;
@@ -122,6 +133,7 @@ export const AppProvider: React.FC<AppProviderProps> = ({ children }) => {
     const user = dbService.register(name, email, password, position);
     if (user) {
       setCurrentUser(user);
+      localStorage.setItem('schedule-manager-user', JSON.stringify(user));
       return true;
     }
     return false;
@@ -129,6 +141,7 @@ export const AppProvider: React.FC<AppProviderProps> = ({ children }) => {
 
   const logout = useCallback(() => {
     setCurrentUser(null);
+    localStorage.removeItem('schedule-manager-user');
     setCalendars([]);
     setEvents([]);
     setEditingEvent(undefined);
