@@ -9,7 +9,7 @@ import { WeekView } from './components/calendar/WeekView';
 import { DayView } from './components/calendar/DayView';
 import { StatsRow } from './components/calendar/StatsRow';
 import { EventPanel } from './components/calendar/EventPanel';
-import { ContactModal, LocationModal, NotificationModal, WorkflowTemplateModal } from './components/modals';
+import { ContactModal, LocationModal, NotificationModal, WorkflowTemplateModal, EnvironmentModal } from './components/modals';
 
 const AppContent: React.FC = () => {
   const { currentUser, rightPanelOpen, selectedView } = useApp();
@@ -64,6 +64,7 @@ const AppContent: React.FC = () => {
       <LocationModal />
       <NotificationModal />
       <WorkflowTemplateModal />
+      <EnvironmentModal />
     </div>
   );
 };

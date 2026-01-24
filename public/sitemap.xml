@@ -4,9 +4,46 @@
       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
       xsi:schemaLocation="http://www.sitemaps.org/schemas/sitemap/0.9
             http://www.sitemaps.org/schemas/sitemap/0.9/sitemap.xsd">
+<!-- 스케줄 매니저 Pro v4 - 메인 페이지 -->
 <url>
   <loc>https://your-domain.com/</loc>
-  <lastmod>2024-05-17T00:00:00+00:00</lastmod>
+  <lastmod>2025-01-17T00:00:00+00:00</lastmod>
+  <changefreq>daily</changefreq>
   <priority>1.00</priority>
+</url>
+<!-- 캘린더 페이지 -->
+<url>
+  <loc>https://your-domain.com/calendar</loc>
+  <lastmod>2025-01-17T00:00:00+00:00</lastmod>
+  <changefreq>daily</changefreq>
+  <priority>0.90</priority>
+</url>
+<!-- 일정 관리 페이지 -->
+<url>
+  <loc>https://your-domain.com/events</loc>
+  <lastmod>2025-01-17T00:00:00+00:00</lastmod>
+  <changefreq>daily</changefreq>
+  <priority>0.90</priority>
+</url>
+<!-- 할 일 목록 페이지 -->
+<url>
+  <loc>https://your-domain.com/tasks</loc>
+  <lastmod>2025-01-17T00:00:00+00:00</lastmod>
+  <changefreq>daily</changefreq>
+  <priority>0.80</priority>
+</url>
+<!-- 통계 페이지 -->
+<url>
+  <loc>https://your-domain.com/stats</loc>
+  <lastmod>2025-01-17T00:00:00+00:00</lastmod>
+  <changefreq>weekly</changefreq>
+  <priority>0.70</priority>
+</url>
+<!-- 설정 페이지 -->
+<url>
+  <loc>https://your-domain.com/settings</loc>
+  <lastmod>2025-01-17T00:00:00+00:00</lastmod>
+  <changefreq>monthly</changefreq>
+  <priority>0.50</priority>
 </url>
 </urlset>
