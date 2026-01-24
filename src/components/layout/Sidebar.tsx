@@ -66,12 +66,11 @@ export const Sidebar: React.FC = () => {
     <aside className="w-[280px] bg-slate-800 border-r border-slate-700 flex flex-col fixed h-full z-20">
       {/* Logo */}
       <div className="p-6 border-b border-slate-700 flex items-center gap-3">
-        <img src="/favicon.svg" alt="스케줄 매니저 Pro v4 로고" className="w-10 h-10" />
+        <img src="/favicon.svg" alt="스케줄 매니저 로고" className="w-10 h-10" />
         <div>
           <div className="text-lg font-bold bg-gradient-to-r from-blue-400 to-cyan-400 bg-clip-text text-transparent">
             스케줄 매니저
           </div>
-          <p className="text-[11px] text-slate-500 uppercase tracking-wider">Pro Edition v4</p>
         </div>
       </div>
 
